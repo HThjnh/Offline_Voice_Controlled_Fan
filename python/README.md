@@ -4,9 +4,8 @@
 
 This directory contains the Python implementation for training and evaluating the audio classification models used in the Offline Voice-Controlled Fan project.
 
-Two deep learning architectures are considered:
+A deep learning architectures are considered:
 
-- **DS-CNN (Depthwise Separable Convolutional Neural Network)**
 - **ResNet8 (Residual Neural Network)**
 
 The purpose is to train both models, evaluate their performance, and compare their suitability for deployment on the ESP32 microcontroller.
@@ -16,8 +15,8 @@ The purpose is to train both models, evaluate their performance, and compare the
 ```text
 python/
 ├── train/
-│   ├── train_ds_cnn.py
-│   └── train_resnet8.py
+│   ├── train_kws.py
+│   └── train_tc_resnet8.py
 │
 ├── comparison/
 │   └── compare_models.py
@@ -25,17 +24,11 @@ python/
 ├── results/
 │   └── ...
 │
-├── requirements.txt
+|
 └── README.md
 ```
 
-*Note: Replace the example script names above with the actual filenames in this repository.*
-
 ## 3. Models
-
-### DS-CNN
-
-A lightweight convolutional neural network architecture that uses depthwise separable convolutions to reduce computational complexity and model size.
 
 ### ResNet8
 
@@ -48,14 +41,8 @@ The training scripts are located in the `train/` directory.
 Run the corresponding script to train each model:
 
 ```bash
-python train/<ds_cnn_training_script>.py
-```
-
-```bash
 python train/<resnet8_training_script>.py
 ```
-
-Replace the placeholders with the actual script filenames.
 
 ## 5. Model Comparison
 
@@ -64,7 +51,7 @@ The comparison script evaluates the trained models using the evaluation metrics 
 Run:
 
 ```bash
-python comparison/<comparison_script>.py
+python comparison/<compare_models>.py
 ```
 
 The comparison results are stored in the `results/` directory.
